@@ -6,11 +6,11 @@
 #include <unordered_map>
 #include <vector>
 #include <algorithm>
+#include <bit>
 
 namespace {
 
 constexpr int DIGITS = 3;
-constexpr int BASE = 10;
 constexpr int CODES = 1000;
 constexpr int WORDS = 16; // 16*64 = 1024 bits
 
@@ -68,16 +68,9 @@ State intersect_state(const State& a, const State& b) {
     State out;
     for (int i = 0; i < WORDS; ++i) {
         out.w[i] = a.w[i] & b.w[i];
-        out.count += __builtin_popcountll(out.w[i]);
+        out.count += static_cast<int>(std::popcount(out.w[i]));
     }
     return out;
-}
-
-int first_member(const State& s) {
-    for (int i = 0; i < CODES; ++i) {
-        if (test_bit(s, i)) return i;
-    }
-    return -1;
 }
 
 class Solver {
